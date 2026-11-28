@@ -86,6 +86,11 @@ table.grid tr.total td {
     background: #f0f2f5;
 }
 
+table.grid tr.mismatch td {
+    color: #9c1c1c;
+    background: #ffe8e8;
+}
+
 table.grid tr.sub td {
     color: #555;
     font-size: 13px;

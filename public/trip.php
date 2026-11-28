@@ -86,4 +86,21 @@ page_header('Рейс ' . $trip['number']);
     </tr>
     </tbody>
 </table>
+<h2>Распределение стоимости</h2>
+<table class="grid" id="trip-split" data-trip-id="<?= $id ?>">
+    <thead>
+    <tr>
+        <th>Клиент</th>
+        <th class="r">Число грузов</th>
+        <th class="r">Вес, кг</th>
+        <th class="r">Объём, м³</th>
+        <th class="r">Доля, %</th>
+        <th class="r">Сумма, ₽</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr><td colspan="6" class="empty">Загрузка...</td></tr>
+    </tbody>
+</table>
+<script src="js/trip_split.js"></script>
 <?php page_footer();
