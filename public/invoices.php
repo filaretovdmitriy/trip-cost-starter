@@ -72,8 +72,5 @@ page_header('Счета');
 </table>
 
 <h2>Сформировать счета за месяц</h2>
-<form class="actions" method="post" action="billing_run.php">
-    <input type="month" name="period" value="<?= h($period) ?>">
-    <button type="submit">Сформировать</button>
-</form>
+<p><a href="billing.php?period=<?= h(urlencode($period)) ?>">Посмотреть изменения перед формированием</a></p>
 <?php page_footer();

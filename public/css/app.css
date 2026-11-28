@@ -127,3 +127,9 @@ table.info th {
     padding: 8px 12px;
     margin-bottom: 12px;
 }
+
+.msg.error {
+    background: #ffe8e8;
+    border-color: #e5aaaa;
+    color: #9c1c1c;
+}
