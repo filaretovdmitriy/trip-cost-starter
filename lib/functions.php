@@ -5,9 +5,33 @@ function h($s)
     return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
 }
 
+// In the database money is stored in rubles; calculations use integer kopecks.
+function getMoney($rubles): int
+{
+    if (!is_numeric($rubles)) {
+        throw new InvalidArgumentException('Некорректная денежная сумма');
+    }
+
+    $value = (float)$rubles;
+    if (!is_finite($value) || abs($value) >= PHP_INT_MAX / 100) {
+        throw new InvalidArgumentException('Денежная сумма вне допустимого диапазона');
+    }
+
+    return (int)round($value * 100, 0, PHP_ROUND_HALF_UP);
+}
+
+function putMoney(int $kopecks): string
+{
+    $sign = $kopecks < 0 ? '-' : '';
+    $rubles = abs(intdiv($kopecks, 100));
+    $cents = abs($kopecks % 100);
+
+    return $sign . $rubles . '.' . str_pad((string)$cents, 2, '0', STR_PAD_LEFT);
+}
+
 function money($x)
 {
-    return number_format((float)$x, 2, ',', ' ');
+    return number_format(getMoney($x) / 100, 2, ',', ' ');
 }
 
 function num($x, $decimals = 0)

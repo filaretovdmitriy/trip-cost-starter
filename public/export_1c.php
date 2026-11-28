@@ -31,7 +31,7 @@ foreach ($invoices as $invoice) {
             $invoice['client_name'],
             $invoice['period'],
             $line['number'],
-            number_format($line['amount'], 2, ',', ''),
+            str_replace('.', ',', putMoney(getMoney($line['amount']))),
         ), ';', '"', '');
     }
     $ids[] = (int)$invoice['id'];

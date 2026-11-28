@@ -20,7 +20,7 @@ CREATE TABLE cargo (
     client_id INTEGER NOT NULL REFERENCES clients(id),
     description TEXT,
     weight_kg REAL NOT NULL,
-    volume_m3 REAL,
+    volume_m3 REAL NOT NULL CHECK (volume_m3 > 0),
     pallets INTEGER
 );
 

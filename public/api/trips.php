@@ -24,6 +24,7 @@ $st->execute($params);
 $trips = $st->fetchAll();
 
 foreach ($trips as &$trip) {
+    $trip['cost'] = getMoney($trip['cost']) / 100;
     $trip['status_name'] = trip_status_name($trip['status']);
     $trip['departure'] = format_dt($trip['departure_date']);
 }

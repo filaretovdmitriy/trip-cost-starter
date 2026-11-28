@@ -15,9 +15,9 @@ $cargo = db()->query("SELECT c.*, cl.name AS client_name
     ORDER BY cl.name, c.id")->fetchAll();
 
 $shares = calc_share($id);
-$shares_total = 0;
+$shares_total_kopecks = 0;
 foreach ($shares as $share) {
-    $shares_total += $share['amount'];
+    $shares_total_kopecks += $share['amount_kopecks'];
 }
 
 page_header('Рейс ' . $trip['number']);
@@ -65,7 +65,8 @@ page_header('Рейс ' . $trip['number']);
     <tr>
         <th>Клиент</th>
         <th class="r">Вес, кг</th>
-        <th class="r">Доля, %</th>
+        <th class="r">Объём, м³</th>
+        <th class="r">Доля объёма, %</th>
         <th class="r">Сумма, ₽</th>
     </tr>
     </thead>
@@ -74,13 +75,14 @@ page_header('Рейс ' . $trip['number']);
         <tr>
             <td><?= h($share['name']) ?></td>
             <td class="r"><?= num($share['weight_kg']) ?></td>
+            <td class="r"><?= num($share['volume_m3'], 1) ?></td>
             <td class="r"><?= num($share['share'] * 100, 1) ?></td>
             <td class="r"><?= money($share['amount']) ?></td>
         </tr>
     <?php endforeach; ?>
     <tr class="total">
-        <td colspan="3">Итого</td>
-        <td class="r"><?= money($shares_total) ?></td>
+        <td colspan="4">Итого</td>
+        <td class="r"><?= money(putMoney($shares_total_kopecks)) ?></td>
     </tr>
     </tbody>
 </table>

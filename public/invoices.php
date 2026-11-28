@@ -15,9 +15,9 @@ $st = db()->prepare("SELECT i.*, cl.name AS client_name
 $st->execute(array($period));
 $invoices = $st->fetchAll();
 
-$total = 0;
+$total_kopecks = 0;
 foreach ($invoices as $invoice) {
-    $total += $invoice['total'];
+    $total_kopecks += getMoney($invoice['total']);
 }
 
 page_header('Счета');
@@ -65,7 +65,7 @@ page_header('Счета');
     <?php endif; ?>
     <tr class="total">
         <td colspan="3">Итого</td>
-        <td class="r"><?= money($total) ?></td>
+        <td class="r"><?= money(putMoney($total_kopecks)) ?></td>
         <td colspan="2"></td>
     </tr>
     </tbody>

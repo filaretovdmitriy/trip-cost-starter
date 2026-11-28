@@ -8,5 +8,5 @@ if (!preg_match('/^\d{4}-\d{2}$/', $period)) {
 
 $result = billing_run_period($period);
 
-$msg = 'Счета за ' . $period . ': создано ' . $result['created'] . ', обновлено ' . $result['updated'];
+$msg = 'Счета за ' . $period . ': создано ' . $result['created'] . ', обновлено ' . $result['updated'] . ', пропущено ' . $result['skipped'];
 header('Location: invoices.php?period=' . urlencode($period) . '&msg=' . urlencode($msg));
